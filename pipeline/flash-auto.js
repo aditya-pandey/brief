@@ -10,7 +10,7 @@ import fs from 'fs';
 import { fetchAllFeeds, clusterRecent, cleanSourceUrl, slugify, relativeTime, titleSimilarity } from './lib/feeds.js';
 import { fetchArticle } from './lib/articles.js';
 import { checkImage, creditFor } from './lib/images.js';
-import { gemini, usageSummary } from './lib/gemini.js';
+import { gemini, usageSummary, DEFAULT_MODEL } from './lib/gemini.js';
 import { factCheck } from './lib/factcheck.js';
 import { istDate, recentFlash, writeFlashDraft, publishFlash } from './lib/publish.js';
 
@@ -26,6 +26,8 @@ const CATS = {
 };
 const TARGET = 25;
 const MIN_TO_PUBLISH = 20;
+// Used only when hydrogen stays overloaded: fast and reliable on the free tier, slightly plainer writing.
+const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash';
 const LOOKBACK_HOURS = 30; // "Yesterday" (18–30h) is the oldest ts the Gem allows
 // Send well over the maximum per category: many candidates get rejected (stale, PR, thin, failed checks).
 const SHORTLIST_FACTOR = 2.5;
@@ -51,6 +53,7 @@ async function mapLimit(items, limit, fn) {
 
 // ---------- 1. Candidates ----------
 log(`Flash ${DATE} · mode: ${DRY ? 'dry' : MODE}`);
+log(`Keys: free ${process.env.GEMINI_API_KEY ? 'set' : 'MISSING'} · paid fallback ${process.env.GEMINI_API_KEY_PAID ? 'set' : 'NOT SET (add the GEMINI_API_KEY_PAID secret)'}`);
 const recent = recentFlash(DATE, 3);
 const seenHeadline = (title) => recent.some((r) => titleSimilarity(title, r.headline || '') >= 0.5);
 const clusters = clusterRecent(await fetchAllFeeds(log), { lookbackHours: LOOKBACK_HOURS, log })
@@ -93,11 +96,15 @@ await Promise.all(BATCHES.map(async (cats) => {
   if (!pool.length) { log(`Batch ${cats.join('/')}: no candidates`); return; }
   const payload = pool.map((c, index) => ({ index, given_cat: c.primary.cat, given_headline: c.used.title, article_text: c.article.text }));
   try {
-    const { text } = await gemini({
-      system: gemPrompt + override(cats),
-      user: `CANDIDATES:\n${JSON.stringify(payload, null, 2)}`,
-      key: 'free', json: true, fallbackToPaid: !!process.env.GEMINI_API_KEY_PAID, timeoutMs: 600000, log,
-    });
+    const request = { system: gemPrompt + override(cats), user: `CANDIDATES:\n${JSON.stringify(payload, null, 2)}`, json: true, timeoutMs: 600000, log };
+    let text;
+    try {
+      ({ text } = await gemini({ ...request, key: 'free', fallbackToPaid: true }));
+    } catch (e) {
+      // Hydrogen overloaded (and the paid key unavailable or also failing): a faster model beats a missing batch.
+      log(`  Batch ${cats.join('/')}: ${DEFAULT_MODEL} failed (${e.message.split('\n')[0].slice(0, 90)}); retrying with ${FALLBACK_MODEL}.`);
+      ({ text } = await gemini({ ...request, key: 'free', model: FALLBACK_MODEL, maxAttempts: 4 }));
+    }
     const out = JSON.parse(text);
     out.forEach((r, rank) => { if (pool[r.index]) picked.push({ ...r, rank, cluster: pool[r.index] }); });
     log(`Batch ${cats.join('/')}: ${out.length} written from ${pool.length} candidates`);
