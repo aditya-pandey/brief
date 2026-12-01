@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-01",
+  "generatedAt": "2026-12-01T18:01:56.821Z",
+  "mode": "draft",
+  "count": 24,
+  "shortfalls": [
+    "india 3/4",
+    "culture 0/1",
+    "science 0/2"
+  ],
+  "rejected": [
+    {
+      "headline": "Russian daytime missile strikes hit Kyiv in freezing weather, killing five",
+      "cat": "global",
+      "reasons": [
+        "numbers not in article: 40"
+      ]
+    }
+  ],
+  "log": [
+    "Flash 2026-12-01 · mode: draft",
+    "Keys: free set · paid fallback NOT SET (add the GEMINI_API_KEY_PAID secret)",
+    "  ✗ Indian Express (india): Status code 403",
+    "  ✗ Indian Express (politics): Status code 403",
+    "  ✗ Moneycontrol (economics): Unexpected close tag\nLine: 17\nColumn: 10\nChar: >",
+    "  ✗ NASA (science): Status code 429",
+    "  ✗ Indian Express (entertainment): Status code 403",
+    "  ✗ ESPN (sports): Unable to parse XML.",
+    "Fetched 1564 items from 32/38 feeds.",
+    "943 items in the last 30h → 827 distinct stories.",
+    "Shortlist: 79 stories not already run in the last 3 days.",
+    "Article text for 58/79.",
+    "  Gemini gemini-4-hydrogen (free) 76.2s: in 14009, out 1331, thinking 13814",
+    "Batch sports/entertainment/culture/health: 8 written from 15 candidates",
+    "  Gemini gemini-4-hydrogen (free) 108.4s: in 17321, out 2199, thinking 19537",
+    "Batch ai-tech/economics/science: 14 written from 20 candidates",
+    "  Gemini gemini-4-hydrogen (free) 149.2s: in 17896, out 2677, thinking 22011",
+    "Batch india/politics/global: 17 written from 23 candidates",
+    "Valid: 38 · rejected: 1",
+    "  ✗ [global] Russian daytime missile strikes hit Kyiv in freezing weather, killing five — numbers not in article: 40",
+    "Below category minimum: india 3/4, culture 0/1, science 0/2",
+    "Final: 24 stories, 23 with photos. 3 call(s): 49226 in, 6207 out, 55362 thinking tokens; 0 searches; paid cost $0.000"
+  ]
+}
