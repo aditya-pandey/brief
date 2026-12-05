@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T09:55:24.139Z",
+  "mode": "draft",
+  "count": 25,
+  "shortfalls": [
+    "sports 1/2",
+    "science 1/2"
+  ],
+  "rejected": [
+    {
+      "headline": "Kedaara Capital buys stake in Mosaic Wellness at $778 million valuation",
+      "cat": "economics",
+      "reasons": [
+        "numbers not in article: 2026"
+      ]
+    },
+    {
+      "headline": "Militants attack Canadian-owned mine in Pakistan, taking 30 foreign hostages",
+      "cat": "global",
+      "reasons": [
+        "duplicate of another story today"
+      ]
+    },
+    {
+      "headline": "Donald Trump names UN Ambassador Mike Waltz as White House Press Secretary",
+      "cat": "politics",
+      "reasons": [
+        "duplicate of another story today"
+      ]
+    }
+  ],
+  "log": [
+    "Flash 2026-12-05 · mode: draft",
+    "Keys: free set · paid fallback NOT SET (add the GEMINI_API_KEY_PAID secret)",
+    "  ✗ Indian Express (india): Status code 403",
+    "  ✗ Indian Express (politics): Status code 403",
+    "  ✗ Indian Express (entertainment): Status code 403",
+    "  ✗ ESPN (sports): Unable to parse XML.",
+    "Fetched 1609 items from 34/38 feeds.",
+    "894 items in the last 30h → 788 distinct stories.",
+    "Shortlist: 79 stories not already run in the last 3 days.",
+    "Article text for 67/79.",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini 503 (busy), retrying in 60s (attempt 2/6)...",
+    "  Gemini 503 (busy), retrying in 60s (attempt 2/6)...",
+    "  Gemini gemini-4-hydrogen (free) 212.6s: in 14400, out 1196, thinking 10194",
+    "Batch sports/entertainment/culture/health: 8 written from 17 candidates",
+    "  Gemini 503 (busy), retrying in 90s (attempt 3/6)...",
+    "  Gemini 503 (busy), retrying in 90s (attempt 3/6)...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 4/6)...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 4/6)...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 5/6)...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 5/6)...",
+    "  Batch ai-tech/economics/science: gemini-4-hydrogen failed (Gemini 503 after 6 attempts: {); retrying with gemini-3.5-flash.",
+    "  Batch india/politics/global: gemini-4-hydrogen failed (Gemini 503 after 6 attempts: {); retrying with gemini-3.5-flash.",
+    "  Gemini gemini-3.5-flash (free) 61.2s: in 19909, out 1739, thinking 8092",
+    "Batch ai-tech/economics/science: 12 written from 22 candidates",
+    "  Gemini gemini-3.5-flash (free) 63.5s: in 21740, out 2132, thinking 9101",
+    "Batch india/politics/global: 15 written from 28 candidates",
+    "Valid: 32 · rejected: 3",
+    "  ✗ [economics] Kedaara Capital buys stake in Mosaic Wellness at $778 million valuation — numbers not in article: 2026",
+    "  ✗ [global] Militants attack Canadian-owned mine in Pakistan, taking 30 foreign hostages — duplicate of another story today",
+    "  ✗ [politics] Donald Trump names UN Ambassador Mike Waltz as White House Press Secretary — duplicate of another story today",
+    "Below category minimum: sports 1/2, science 1/2",
+    "Final: 25 stories, 23 with photos. 3 call(s): 56049 in, 5067 out, 27387 thinking tokens; 0 searches; paid cost $0.000"
+  ]
+}
