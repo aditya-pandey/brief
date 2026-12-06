@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-06",
+  "generatedAt": "2026-12-06T09:24:48.048Z",
+  "mode": "draft",
+  "count": 22,
+  "shortfalls": [
+    "india 3/4",
+    "politics 1/2",
+    "culture 0/1",
+    "science 1/2"
+  ],
+  "rejected": [
+    {
+      "headline": "Indian Oil approves ₹10,071 crore for country’s first green ammonia plant",
+      "cat": "economics",
+      "reasons": [
+        "numbers not in article: 500,000"
+      ]
+    },
+    {
+      "headline": "Escaped Chennai zoo tiger spotted inside Vandalur rescue centre",
+      "cat": "india",
+      "reasons": [
+        "already ran in the last 3 days"
+      ]
+    }
+  ],
+  "log": [
+    "Flash 2026-12-06 · mode: draft",
+    "Keys: free set · paid fallback NOT SET (add the GEMINI_API_KEY_PAID secret)",
+    "  ✗ Indian Express (india): Status code 403",
+    "  ✗ Indian Express (politics): Status code 403",
+    "  ✗ Indian Express (entertainment): Status code 403",
+    "  ✗ ESPN (sports): Unable to parse XML.",
+    "Fetched 1614 items from 34/38 feeds.",
+    "828 items in the last 30h → 719 distinct stories.",
+    "Shortlist: 77 stories not already run in the last 3 days.",
+    "Article text for 66/77.",
+    "  Gemini gemini-4-hydrogen (free) 91.2s: in 13742, out 835, thinking 10402",
+    "Batch sports/entertainment/culture/health: 5 written from 16 candidates",
+    "  Gemini gemini-4-hydrogen (free) 129.9s: in 19010, out 1555, thinking 15263",
+    "Batch ai-tech/economics/science: 10 written from 23 candidates",
+    "  Gemini gemini-4-hydrogen (free) 132.9s: in 21357, out 1968, thinking 19103",
+    "Batch india/politics/global: 13 written from 27 candidates",
+    "Valid: 26 · rejected: 2",
+    "  ✗ [economics] Indian Oil approves ₹10,071 crore for country’s first green ammonia plant — numbers not in article: 500,000",
+    "  ✗ [india] Escaped Chennai zoo tiger spotted inside Vandalur rescue centre — already ran in the last 3 days",
+    "Below category minimum: india 3/4, politics 1/2, culture 0/1, science 1/2",
+    "Final: 22 stories, 20 with photos. 3 call(s): 54109 in, 4358 out, 44768 thinking tokens; 0 searches; paid cost $0.000"
+  ]
+}
