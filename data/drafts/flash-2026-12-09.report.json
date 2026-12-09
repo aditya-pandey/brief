@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-09T13:39:17.183Z",
+  "mode": "draft",
+  "count": 24,
+  "shortfalls": [
+    "india 3/4",
+    "global 2/3",
+    "culture 0/1"
+  ],
+  "rejected": [
+    {
+      "headline": "Supreme Court clears Madurai dargah festival amid temple lamp dispute",
+      "cat": "india",
+      "reasons": [
+        "already ran in the last 3 days"
+      ]
+    }
+  ],
+  "log": [
+    "Flash 2026-12-09 · mode: draft",
+    "Keys: free set · paid fallback NOT SET (add the GEMINI_API_KEY_PAID secret)",
+    "  ✗ Indian Express (india): Status code 403",
+    "  ✗ Indian Express (politics): Status code 403",
+    "  ✗ Indian Express (entertainment): Status code 403",
+    "  ✗ ESPN (sports): Unable to parse XML.",
+    "Fetched 1625 items from 34/38 feeds.",
+    "984 items in the last 30h → 887 distinct stories.",
+    "Shortlist: 78 stories not already run in the last 3 days.",
+    "Article text for 61/78.",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini 503 (busy), retrying in 60s (attempt 2/6)...",
+    "  Gemini gemini-4-hydrogen (free) 80.4s: in 13275, out 1229, thinking 10010",
+    "Batch sports/entertainment/culture/health: 8 written from 15 candidates",
+    "  Gemini gemini-4-hydrogen (free) 81.5s: in 17927, out 1873, thinking 18807",
+    "Batch ai-tech/economics/science: 12 written from 22 candidates",
+    "  Gemini 503 (busy), retrying in 90s (attempt 3/6)...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 4/6)...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 5/6)...",
+    "  Batch india/politics/global: gemini-4-hydrogen failed (Gemini 503 after 6 attempts: {); retrying with gemini-3.5-flash.",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/4)...",
+    "  Gemini 503 (busy), retrying in 60s (attempt 2/4)...",
+    "  Gemini 503 (busy), retrying in 90s (attempt 3/4)...",
+    "  Gemini gemini-3.5-flash (free) 249.8s: in 18320, out 2060, thinking 8717",
+    "Batch india/politics/global: 14 written from 24 candidates",
+    "Valid: 33 · rejected: 1",
+    "  ✗ [india] Supreme Court clears Madurai dargah festival amid temple lamp dispute — already ran in the last 3 days",
+    "Below category minimum: india 3/4, global 2/3, culture 0/1",
+    "Final: 24 stories, 20 with photos. 3 call(s): 49522 in, 5162 out, 37534 thinking tokens; 0 searches; paid cost $0.000"
+  ]
+}
