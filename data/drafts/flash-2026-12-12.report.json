@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T16:07:09.750Z",
+  "mode": "draft",
+  "count": 25,
+  "shortfalls": [
+    "india 3/4",
+    "culture 0/1",
+    "science 1/2"
+  ],
+  "rejected": [
+    {
+      "headline": "Northern Ireland care groups warn minister as winter flu admissions surge",
+      "cat": "health",
+      "reasons": [
+        "already ran in the last 3 days"
+      ]
+    },
+    {
+      "headline": "India logs record 1.84 lakh road deaths in 2025, averaging 506 daily",
+      "cat": "india",
+      "reasons": [
+        "numbers not in article: 1.84"
+      ]
+    },
+    {
+      "headline": "Gaza strikes kill 15 under Eisenkot as doctors save slain mother's newborn",
+      "cat": "global",
+      "reasons": [
+        "already ran in the last 3 days"
+      ]
+    },
+    {
+      "headline": "Data centres could take 34% of Mumbai, Hyderabad, Chennai power",
+      "cat": "economics",
+      "reasons": [
+        "numbers not in article: 30%"
+      ]
+    },
+    {
+      "headline": "Gold's 30% price drop brings Indian brides back to heavy jewellery",
+      "cat": "economics",
+      "reasons": [
+        "numbers not in article: 10%"
+      ]
+    }
+  ],
+  "log": [
+    "Flash 2026-12-12 · mode: draft",
+    "Keys: free set · paid fallback NOT SET (add the GEMINI_API_KEY_PAID secret)",
+    "Fetched 2244 items from 38/38 feeds.",
+    "1004 items in the last 30h → 894 distinct stories.",
+    "Shortlist: 82 stories not already run in the last 3 days.",
+    "Article text for 63/82.",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini 503 (busy), retrying in 60s (attempt 2/6)...",
+    "  Gemini 503 (busy), retrying in 60s (attempt 2/6)...",
+    "  Gemini 503 (busy), retrying in 90s (attempt 3/6)...",
+    "  Gemini 503 (busy), retrying in 90s (attempt 3/6)...",
+    "  Gemini gemini-4-hydrogen (free) 150.2s: in 13482, out 1103, thinking 13514",
+    "Batch sports/entertainment/culture/health: 7 written from 15 candidates",
+    "  Gemini 503 (busy), retrying in 120s (attempt 4/6)...",
+    "  Gemini gemini-4-hydrogen (free) 296.3s: in 21308, out 2477, thinking 18186",
+    "Batch india/politics/global: 15 written from 27 candidates",
+    "  Gemini gemini-4-hydrogen (free) 465.7s: in 18979, out 1441, thinking 16708",
+    "Batch ai-tech/economics/science: 9 written from 21 candidates",
+    "Valid: 26 · rejected: 5",
+    "  ✗ [health] Northern Ireland care groups warn minister as winter flu admissions surge — already ran in the last 3 days",
+    "  ✗ [india] India logs record 1.84 lakh road deaths in 2025, averaging 506 daily — numbers not in article: 1.84",
+    "  ✗ [global] Gaza strikes kill 15 under Eisenkot as doctors save slain mother's newborn — already ran in the last 3 days",
+    "  ✗ [economics] Data centres could take 34% of Mumbai, Hyderabad, Chennai power — numbers not in article: 30%",
+    "  ✗ [economics] Gold's 30% price drop brings Indian brides back to heavy jewellery — numbers not in article: 10%",
+    "Below category minimum: india 3/4, culture 0/1, science 1/2",
+    "Final: 25 stories, 21 with photos. 3 call(s): 53769 in, 5021 out, 48408 thinking tokens; 0 searches; paid cost $0.000"
+  ]
+}
