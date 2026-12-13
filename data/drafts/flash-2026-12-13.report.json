@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-13",
+  "generatedAt": "2026-12-13T14:57:22.761Z",
+  "mode": "draft",
+  "count": 25,
+  "shortfalls": [
+    "science 1/2"
+  ],
+  "rejected": [
+    {
+      "headline": "India-Canada trade pact scraps duties on 97% of tariff lines",
+      "cat": "economics",
+      "reasons": [
+        "numbers not in article: 97%"
+      ]
+    },
+    {
+      "headline": "Telangana quarantines 273 contacts after three Nipah deaths in Jagtial",
+      "cat": "health",
+      "reasons": [
+        "numbers not in article: 273"
+      ]
+    },
+    {
+      "headline": "'Six Million Dollar Man' star Lee Majors dies at 87",
+      "cat": "entertainment",
+      "reasons": [
+        "numbers not in article: 1970"
+      ]
+    },
+    {
+      "headline": "Nitish Kumar steps down as JD(U) president, hands reins to Sanjay Jha",
+      "cat": "politics",
+      "reasons": [
+        "numbers not in article: 76"
+      ]
+    }
+  ],
+  "log": [
+    "Flash 2026-12-13 · mode: draft",
+    "Keys: free set · paid fallback NOT SET (add the GEMINI_API_KEY_PAID secret)",
+    "Fetched 2224 items from 38/38 feeds.",
+    "928 items in the last 30h → 818 distinct stories.",
+    "Shortlist: 87 stories not already run in the last 3 days.",
+    "Article text for 68/87.",
+    "  Gemini gemini-4-hydrogen (free) 69.3s: in 18413, out 1770, thinking 17189",
+    "Batch ai-tech/economics/science: 11 written from 21 candidates",
+    "  Gemini gemini-4-hydrogen (free) 83.5s: in 12618, out 1057, thinking 10587",
+    "Batch sports/entertainment/culture/health: 7 written from 13 candidates",
+    "  Gemini gemini-4-hydrogen (free) 98.3s: in 25431, out 2783, thinking 22903",
+    "Batch india/politics/global: 17 written from 34 candidates",
+    "Valid: 31 · rejected: 4",
+    "  ✗ [economics] India-Canada trade pact scraps duties on 97% of tariff lines — numbers not in article: 97%",
+    "  ✗ [health] Telangana quarantines 273 contacts after three Nipah deaths in Jagtial — numbers not in article: 273",
+    "  ✗ [entertainment] 'Six Million Dollar Man' star Lee Majors dies at 87 — numbers not in article: 1970",
+    "  ✗ [politics] Nitish Kumar steps down as JD(U) president, hands reins to Sanjay Jha — numbers not in article: 76",
+    "Below category minimum: science 1/2",
+    "Final: 25 stories, 22 with photos. 3 call(s): 56462 in, 5610 out, 50679 thinking tokens; 0 searches; paid cost $0.000"
+  ]
+}
