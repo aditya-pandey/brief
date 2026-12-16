@@ -1,64 +1,62 @@
 {
   "date": "2026-12-16",
-  "generatedAt": "2026-12-15T21:10:04.093Z",
+  "generatedAt": "2026-12-16T13:13:43.326Z",
   "mode": "draft",
-  "count": 24,
+  "count": 25,
   "shortfalls": [
-    "politics 1/2",
     "culture 0/1",
     "science 0/2"
   ],
   "rejected": [
     {
-      "headline": "Russia and Ukraine launch largest prisoner swap of the war",
+      "headline": "US envoys join second day of largest Russia-Ukraine prisoner swap",
       "cat": "global",
       "reasons": [
         "numbers not in article: 500"
       ]
     },
     {
-      "headline": "Supreme Court orders sealed cover for Air India 171 crash report",
-      "cat": "india",
+      "headline": "Pathirana fetches record ₹28 crore as IPL 2027 auction unfolds",
+      "cat": "sports",
       "reasons": [
         "duplicate of another story today"
+      ]
+    },
+    {
+      "headline": "Cuba announces Christmas presidential pardons for 709 convicted prisoners",
+      "cat": "global",
+      "reasons": [
+        "numbers not in article: 2026"
       ]
     }
   ],
   "log": [
     "Flash 2026-12-16 · mode: draft",
     "Keys: free set · paid fallback NOT SET (add the GEMINI_API_KEY_PAID secret)",
-    "  ✗ Indian Express (india): Status code 403",
-    "  ✗ Indian Express (politics): Status code 403",
-    "  ✗ Moneycontrol (economics): Status code 403",
-    "  ✗ Indian Express (entertainment): Status code 403",
-    "  ✗ ESPN (sports): Unable to parse XML.",
-    "Fetched 1581 items from 33/38 feeds.",
-    "937 items in the last 30h → 828 distinct stories.",
-    "Shortlist: 77 stories not already run in the last 3 days.",
-    "Article text for 57/77.",
+    "Fetched 2232 items from 38/38 feeds.",
+    "1077 items in the last 30h → 954 distinct stories.",
+    "Shortlist: 87 stories not already run in the last 3 days.",
+    "Article text for 69/87.",
     "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
-    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
-    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
-    "  Gemini 503 (busy), retrying in 60s (attempt 2/6)...",
+    "  Gemini gemini-4-hydrogen (free) 96.3s: in 18232, out 1896, thinking 13199",
+    "Batch ai-tech/economics/science: 12 written from 21 candidates",
+    "  Gemini gemini-4-hydrogen (free) 116.4s: in 25894, out 2854, thinking 20579",
+    "Batch india/politics/global: 18 written from 33 candidates",
+    "  Gemini network error (fetch failed), retrying...",
     "  Gemini 503 (busy), retrying in 60s (attempt 2/6)...",
     "  Gemini 503 (busy), retrying in 90s (attempt 3/6)...",
-    "  Gemini gemini-4-hydrogen (free) 321.7s: in 16352, out 1775, thinking 12864",
-    "Batch india/politics/global: 12 written from 24 candidates",
-    "  Gemini 503 (busy), retrying in 90s (attempt 3/6)...",
     "  Gemini 503 (busy), retrying in 120s (attempt 4/6)...",
-    "  Gemini 503 (busy), retrying in 120s (attempt 4/6)...",
-    "  Gemini 503 (busy), retrying in 120s (attempt 5/6)...",
     "  Gemini 503 (busy), retrying in 120s (attempt 5/6)...",
     "  Batch sports/entertainment/culture/health: gemini-4-hydrogen failed (Gemini 503 after 6 attempts: {); retrying with gemini-3.5-flash.",
-    "  Gemini gemini-4-hydrogen (free) 948.6s: in 15903, out 2028, thinking 20709",
-    "Batch ai-tech/economics/science: 13 written from 21 candidates",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/4)...",
     "  Gemini network error (fetch failed), retrying...",
-    "  Gemini gemini-3.5-flash (free) 424.2s: in 11506, out 830, thinking 6689",
-    "Batch sports/entertainment/culture/health: 6 written from 12 candidates",
-    "Valid: 29 · rejected: 2",
-    "  ✗ [global] Russia and Ukraine launch largest prisoner swap of the war — numbers not in article: 500",
-    "  ✗ [india] Supreme Court orders sealed cover for Air India 171 crash report — duplicate of another story today",
-    "Below category minimum: politics 1/2, culture 0/1, science 0/2",
-    "Final: 24 stories, 24 with photos. 3 call(s): 43761 in, 4633 out, 40262 thinking tokens; 0 searches; paid cost $0.000"
+    "  Gemini gemini-3.5-flash (free) 664.0s: in 12659, out 1125, thinking 6256",
+    "Batch sports/entertainment/culture/health: 8 written from 15 candidates",
+    "Valid: 35 · rejected: 3",
+    "  ✗ [global] US envoys join second day of largest Russia-Ukraine prisoner swap — numbers not in article: 500",
+    "  ✗ [sports] Pathirana fetches record ₹28 crore as IPL 2027 auction unfolds — duplicate of another story today",
+    "  ✗ [global] Cuba announces Christmas presidential pardons for 709 convicted prisoners — numbers not in article: 2026",
+    "Below category minimum: culture 0/1, science 0/2",
+    "Final: 25 stories, 22 with photos. 3 call(s): 56785 in, 5875 out, 40034 thinking tokens; 0 searches; paid cost $0.000"
   ]
 }
