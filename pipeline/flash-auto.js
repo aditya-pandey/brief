@@ -12,6 +12,7 @@ import { fetchArticle } from './lib/articles.js';
 import { checkImage, creditFor } from './lib/images.js';
 import { gemini, usageSummary, DEFAULT_MODEL } from './lib/gemini.js';
 import { factCheck } from './lib/factcheck.js';
+import { refileIndianPolitics } from './lib/balance.js';
 import { istDate, recentFlash, writeFlashDraft, publishFlash } from './lib/publish.js';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')).map(([k, v]) => [k, v ?? true]));
@@ -59,11 +60,17 @@ const seenHeadline = (title) => recent.some((r) => titleSimilarity(title, r.head
 const clusters = clusterRecent(await fetchAllFeeds(log), { lookbackHours: LOOKBACK_HOURS, log })
   .filter((c) => !seenHeadline(c.primary.title));
 
-const perCat = {};
-const shortlist = clusters.filter((c) => {
-  const cap = Math.ceil((CATS[c.primary.cat]?.[1] || 2) * SHORTLIST_FACTOR);
-  perCat[c.primary.cat] = (perCat[c.primary.cat] || 0) + 1;
-  return perCat[c.primary.cat] <= cap;
+// Best-scored stories per category. No outlet gets more than half of a category's places unless
+// the others cannot fill them, so one busy feed cannot crowd out the rest.
+const shortlist = Object.entries(CATS).flatMap(([cat, [, max]]) => {
+  const cap = Math.ceil(max * SHORTLIST_FACTOR);
+  const pool = clusters.filter((c) => c.primary.cat === cat);
+  const perSource = {};
+  const first = pool.filter((c) => {
+    perSource[c.primary.source] = (perSource[c.primary.source] || 0) + 1;
+    return perSource[c.primary.source] <= Math.ceil(cap / 2);
+  });
+  return [...first, ...pool.filter((c) => !first.includes(c))].slice(0, cap);
 });
 log(`Shortlist: ${shortlist.length} stories not already run in the last 3 days.`);
 
@@ -145,6 +152,7 @@ for (const x of rejected) log(`  ✗ [${x.cat}] ${x.headline} — ${x.reasons.jo
 
 // ---------- 5. Category balance: minimums first, then fill to 25 within maximums ----------
 const byRank = [...valid].sort((a, b) => a.rank - b.rank || b.cluster.score - a.cluster.score);
+for (const s of refileIndianPolitics(byRank, CATS)) log(`Filed under india instead of politics: ${s.headline}`);
 const chosen = [];
 const count = (cat) => chosen.filter((s) => s.cat === cat).length;
 for (const [cat, [min]] of Object.entries(CATS)) {

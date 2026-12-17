@@ -33,7 +33,7 @@ Key insight: your Gem runs on hydrogen too. The model is the same, so the only r
 ```
 GitHub Action (cron)  ──►  node pipeline/run.js <flash|deepdive>
                               │
-   feeds (38 RSS) ──► cluster + score ──► pick ──► full article text + photo
+   feeds (44 RSS) ──► cluster + score ──► pick ──► full article text + photo
                                             │     (+ Bing News, approved outlets, for deep dive)
                                             ▼
           Gemini hydrogen (Flash: free key · Deep dive: paid key + Google Search)
@@ -51,7 +51,7 @@ GitHub Action (cron)  ──►  node pipeline/run.js <flash|deepdive>
 
 | Path | Purpose |
 |---|---|
-| `pipeline/lib/feeds.js` | The 38 feeds (34 + BBC Health, ScienceDaily Health, BBC Sport, Guardian Society added 2026-11-17), fetch, recency filter, clustering, scoring (moved from `scripts/flash-test.mjs`). |
+| `pipeline/lib/feeds.js` | The 44 feeds (34 + BBC Health, ScienceDaily Health, BBC Sport, Guardian Society added 2026-11-17; The Hindu elections/national/science, Economic Times politics, BBC Science and Guardian Science added 2026-12-17), fetch, recency filter, clustering, scoring (moved from `scripts/flash-test.mjs`). |
 | `pipeline/lib/articles.js` | Full-text extraction (cheerio), paywall/short-text detection. Returns text **and** `og:image` from the same fetch. |
 | `pipeline/lib/images.js` | Picks and checks the photo, swaps out branded versions, falls back to Wikimedia Commons (see Images). |
 | `pipeline/lib/sources.js` | Approved outlet list (global, India, `.gov`), Bing News `site:` search, outlet → lean/region table. |
@@ -114,7 +114,7 @@ Shared code is now in `pipeline/lib/` (feeds, articles, sources, gemini, factche
 **Schedule:** once a day, as soon as possible after 06:00 IST, 25 stories. GitHub starts scheduled runs 1–22 hours late, so the workflow fires twice an hour and only the first run after 06:00 IST does the work (2026-12-17). It is the same product as today. An evening top-up can come later.
 
 **Steps**
-1. Fetch the 38 feeds, keep the last 30h ("Yesterday" is the oldest ts the Gem allows), cluster, score.
+1. Fetch the 44 feeds, keep the last 30h ("Yesterday" is the oldest ts the Gem allows), cluster, score.
 2. Build a shortlist per category, with headroom above your min/max table (about 1.5× the max per category).
 3. Fetch full article text and photo for each candidate.
 4. Hydrogen (free key) writes the stories in **3 batches** (~10 categories split into groups). One giant call was the latency problem seen earlier.

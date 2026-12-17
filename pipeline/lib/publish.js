@@ -14,12 +14,13 @@ export const addDays = (date, n) => new Date(Date.parse(date + 'T00:00:00Z') + n
 export const flashPath = (date) => path.join(DATA, `flash-${date}.json`);
 export const flashDraftPath = (date) => path.join(DATA, 'drafts', `flash-${date}.json`);
 
-// Flash stories already published (or drafted) in the `days` days before `date`, plus `date` itself.
+// Flash stories already published (or drafted) in the `days` days before `date`, plus those published on `date`.
+// `date`'s own draft is left out: a rerun replaces it, so it must be free to pick the same stories again.
 export function recentFlash(date, days = 3) {
   const out = [];
   for (let i = 0; i <= days; i++) {
     const d = addDays(date, -i);
-    for (const p of [flashPath(d), flashDraftPath(d)]) {
+    for (const p of i === 0 ? [flashPath(d)] : [flashPath(d), flashDraftPath(d)]) {
       const arr = readJson(p, []);
       if (Array.isArray(arr)) out.push(...arr);
     }

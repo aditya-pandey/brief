@@ -34,6 +34,11 @@ export const FEEDS = [
 
   // Politics (India-focused per the editorial brief)
   { url: 'https://indianexpress.com/section/political-pulse/feed/', cat: 'politics', source: 'Indian Express', weight: 0.9 },
+  // Indian Express answers 403 to GitHub's servers on most days, so politics needs feeds of its own (added 2026-12-17).
+  // The last two are broad, so politicalOnly keeps just the headlines about politics.
+  { url: 'https://www.thehindu.com/elections/feeder/default.rss', cat: 'politics', source: 'The Hindu', weight: 0.95 },
+  { url: 'https://www.thehindu.com/news/national/feeder/default.rss', cat: 'politics', source: 'The Hindu', weight: 0.9, politicalOnly: true },
+  { url: 'https://economictimes.indiatimes.com/news/politics-and-nation/rssfeeds/1052732854.cms', cat: 'politics', source: 'Economic Times', weight: 0.85, politicalOnly: true },
 
   // Economics
   { url: 'https://www.livemint.com/rss/economy', cat: 'economics', source: 'Livemint', weight: 0.9 },
@@ -51,6 +56,9 @@ export const FEEDS = [
   { url: 'https://www.nasa.gov/feed/', cat: 'science', source: 'NASA', weight: 0.95 },
   { url: 'https://www.sciencedaily.com/rss/all.xml', cat: 'science', source: 'ScienceDaily', weight: 0.8 },
   { url: 'https://www.nature.com/nature.rss', cat: 'science', source: 'Nature', weight: 1.0 },
+  { url: 'https://www.thehindu.com/sci-tech/science/feeder/default.rss', cat: 'science', source: 'The Hindu', weight: 0.95 },
+  { url: 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml', cat: 'science', source: 'BBC', weight: 0.95 },
+  { url: 'https://www.theguardian.com/science/rss', cat: 'science', source: 'The Guardian', weight: 0.9 },
 
   // Health (1–2 a day): WHO plus two broader feeds so the daily minimum can be met (added 2026-11-17)
   { url: 'https://www.who.int/rss-feeds/news-english.xml', cat: 'health', source: 'WHO', weight: 0.95 },
@@ -82,6 +90,22 @@ export function withTimeout(promise, ms, label) {
   ]).finally(() => clearTimeout(timer));
 }
 
+// Nature and DW (RDF feeds) only carry dc:date, which rss-parser exposes as isoDate.
+// Returns null when there is no usable date: an undated item must never pass as fresh news.
+// Dates in the future are unusable too (ESPN labels Indian time as EST, 10.5 hours ahead).
+function itemDate(item) {
+  const d = new Date(item.pubDate || item.isoDate || item['dc:date'] || NaN);
+  return Number.isNaN(d.getTime()) || d.getTime() > Date.now() + 15 * 60000 ? null : d;
+}
+
+// Journal housekeeping, not news.
+const NOT_NEWS = /^(author|publisher) correction\b|^(correction|erratum|retraction note|addendum)\b:?/i;
+
+// Pages with no article to read.
+const NOT_AN_ARTICLE = /\/(videos?|audio|podcasts?|live|gallery)\/|-podcast$/i;
+// For broad feeds used as politics sources: keep only headlines that are about politics.
+const POLITICAL = /\b(BJP|Congress|AAP|CPI|CPI\(M\)|TMC|DMK|AIADMK|JD\(U\)|JD\(S\)|RJD|NCP|SP|BSP|BRS|TDP|BJD|NDA|INDIA bloc|Shiv Sena|Samajwadi|Trinamool|Akali|RSS|parties|party|polls?|elections?|electoral|voters?|votes?|seats?|Parliament|Lok Sabha|Rajya Sabha|Assembly|legislators?|MLAs?|MLCs?|MPs?|Chief Minister|Prime Minister|PM|CM|Union Minister|Ministers?|Cabinet|Governor|Speaker|Opposition|coalition|alliance|Bill|ordinance|delimitation|Modi|Rahul Gandhi|Kharge|Amit Shah)\b/;
+
 function feedImage(item) {
   return item.enclosure?.url || item.mediaContent?.$?.url || null;
 }
@@ -94,13 +118,14 @@ export async function fetchAllFeeds(log = console.log) {
       return (parsed.items || []).map((item) => ({
         title: item.title || '',
         link: item.link || '',
-        pubDate: item.pubDate ? new Date(item.pubDate) : new Date(),
+        pubDate: itemDate(item),
         snippet: (item.contentSnippet || item.summary || '').slice(0, 500),
         source: feed.source,
         cat: feed.cat,
         weight: feed.weight,
         image: feedImage(item),
-      }));
+      })).filter((i) => i.pubDate && !NOT_NEWS.test(i.title) && !NOT_AN_ARTICLE.test(i.link.split('?')[0])
+        && (!feed.politicalOnly || POLITICAL.test(i.title)));
     })
   );
   const items = [];
