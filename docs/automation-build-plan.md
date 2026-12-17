@@ -3,7 +3,7 @@
 **Status:** Approved 2026-11-14, updated 2026-11-16 · **Cost:** about $6/month, covered by the Google AI Pro $10/month Cloud credit
 
 **Decisions:**
-- Flash runs once daily (07:00 IST, 25 stories) and goes live after 3 days of drafts.
+- Flash runs once daily (as soon as possible after 06:00 IST, 25 stories) and goes live after 3 days of drafts.
 - 1 deep dive per day, capped at ~1,200 words. Recap is dropped (generated but never shown on the site).
 - Deep dive uses the paid key with Google Search. Flash uses the free key.
 - Photos on Flash cards (option A: photo strip) and on deep dives. Flash summaries drop to 45–50 words.
@@ -111,7 +111,7 @@ Shared code is now in `pipeline/lib/` (feeds, articles, sources, gemini, factche
 
 ## Phase 1: Flash on autopilot
 
-**Schedule:** once a day at 07:00 IST, 25 stories, the same product as today. An evening top-up can come later.
+**Schedule:** once a day, as soon as possible after 06:00 IST, 25 stories. GitHub starts scheduled runs 1–22 hours late, so the workflow fires twice an hour and only the first run after 06:00 IST does the work (2026-12-17). It is the same product as today. An evening top-up can come later.
 
 **Steps**
 1. Fetch the 38 feeds, keep the last 30h ("Yesterday" is the oldest ts the Gem allows), cluster, score.

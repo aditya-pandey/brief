@@ -1,11 +1,14 @@
 name: Automated Flash
 
-# Daily at 07:00 IST (01:30 UTC).
+# One Flash a day, as soon as possible after 06:00 IST.
+# GitHub starts scheduled runs late (1 to 22 hours late with a single daily slot), so this fires
+# twice an hour and the "Check if due" step lets only the first run after 06:00 IST do the work.
+# The others stop within seconds. Manual runs always go ahead.
 # Mode: drafts by default. To switch on auto-publish, set the repository variable FLASH_MODE=publish
 # (GitHub → Settings → Secrets and variables → Actions → Variables). No code change needed.
 on:
   schedule:
-    - cron: "30 1 * * *"
+    - cron: "11,41 * * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -30,15 +33,39 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      # Latest main, not the commit this run was queued on: a delayed run must see today's Flash.
       - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check if due
+        id: due
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          today=$(TZ=Asia/Kolkata date +%F)
+          hour=$(TZ=Asia/Kolkata date +%-H)
+          run=true
+          if [ "$EVENT" = "schedule" ]; then
+            if [ "$hour" -lt 6 ]; then
+              echo "Before 06:00 IST; nothing to do."; run=false
+            elif [ -f "data/flash-$today.json" ] || [ -f "data/drafts/flash-$today.json" ]; then
+              echo "Flash for $today already exists; nothing to do."; run=false
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-node@v4
+        if: steps.due.outputs.run == 'true'
         with:
           node-version: "22"
           cache: "npm"
       - run: npm ci
+        if: steps.due.outputs.run == 'true'
 
       - name: Generate Flash
         id: flash
+        if: steps.due.outputs.run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_PAID: ${{ secrets.GEMINI_API_KEY_PAID }}
@@ -55,7 +82,7 @@ jobs:
         run: npm run ssg
 
       - name: Commit and push
-        if: ${{ !inputs.dry_run }}
+        if: steps.due.outputs.run == 'true' && !inputs.dry_run
         env:
           DATE: ${{ steps.flash.outputs.date }}
           PUBLISHED: ${{ steps.flash.outputs.published }}
@@ -99,7 +126,7 @@ jobs:
             -d "{\"secret\": \"$ADMIN_SECRET\"}" || echo "Notification failed (publishing still succeeded)."
 
       - name: Fail if too few stories
-        if: steps.flash.outputs.exit != '0'
+        if: steps.due.outputs.run == 'true' && steps.flash.outputs.exit != '0'
         run: |
           echo "::error::Flash produced fewer than 20 valid stories; saved as a draft instead of publishing. See the log above."
           exit 1
