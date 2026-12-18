@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T01:46:45.050Z",
+  "mode": "draft",
+  "count": 25,
+  "shortfalls": [
+    "india 3/4",
+    "culture 0/1"
+  ],
+  "rejected": [
+    {
+      "headline": "Asansol coal mine toll hits 36 as rescuers battle toxic gas",
+      "cat": "india",
+      "reasons": [
+        "already ran in the last 3 days"
+      ]
+    },
+    {
+      "headline": "Dhaka and New Delhi in talks for Tarique Rahman visit",
+      "cat": "politics",
+      "reasons": [
+        "numbers not in article: 30"
+      ]
+    },
+    {
+      "headline": "Netflix wins U.S. FIFA World Cup rights in $4 billion deal",
+      "cat": "sports",
+      "reasons": [
+        "duplicate of another story today"
+      ]
+    }
+  ],
+  "log": [
+    "Flash 2026-12-18 · mode: draft",
+    "Keys: free set · paid fallback set",
+    "  ✗ Indian Express (india): Status code 403",
+    "  ✗ Indian Express (politics): Status code 403",
+    "  ✗ Moneycontrol (economics): Status code 403",
+    "  ✗ Indian Express (entertainment): Status code 403",
+    "  ✗ ESPN (sports): Unable to parse XML.",
+    "Fetched 1714 items from 39/44 feeds.",
+    "732 items in the last 30h → 639 distinct stories.",
+    "Shortlist: 87 stories not already run in the last 3 days.",
+    "Article text for 71/87.",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini 503 (busy), retrying in 60s (attempt 2/6)...",
+    "  Gemini 503 (busy), retrying in 90s (attempt 3/6)...",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini 503 (busy), retrying in 60s (attempt 2/6)...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 4/6)...",
+    "  Gemini network error (fetch failed), retrying...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 5/6)...",
+    "  Gemini network error (fetch failed), retrying...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 4/6)...",
+    "  Gemini network error (fetch failed), retrying...",
+    "  Free key still busy; switching to the paid key.",
+    "  Gemini 503 (busy), retrying in 120s (attempt 4/6)...",
+    "  Gemini gemini-4-hydrogen (paid) 112.4s: in 17812, out 2417, thinking 22292, $0.212",
+    "Batch ai-tech/economics/science: 16 written from 27 candidates",
+    "  Free key is out of quota; switching to the paid key.",
+    "  Gemini gemini-4-hydrogen (paid) 98.0s: in 20720, out 2528, thinking 21753, $0.213",
+    "Batch india/politics/global: 16 written from 29 candidates",
+    "  Gemini network error (fetch failed), retrying...",
+    "  Free key still busy; switching to the paid key.",
+    "  Gemini gemini-4-hydrogen (paid) 47.6s: in 12804, out 967, thinking 10853, $0.108",
+    "Batch sports/entertainment/culture/health: 6 written from 15 candidates",
+    "Valid: 35 · rejected: 3",
+    "  ✗ [india] Asansol coal mine toll hits 36 as rescuers battle toxic gas — already ran in the last 3 days",
+    "  ✗ [politics] Dhaka and New Delhi in talks for Tarique Rahman visit — numbers not in article: 30",
+    "  ✗ [sports] Netflix wins U.S. FIFA World Cup rights in $4 billion deal — duplicate of another story today",
+    "Below category minimum: india 3/4, culture 0/1",
+    "Final: 25 stories, 23 with photos. 3 call(s): 51336 in, 5912 out, 54898 thinking tokens; 0 searches; paid cost $0.533"
+  ]
+}
