@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T02:05:15.366Z",
+  "mode": "draft",
+  "count": 25,
+  "shortfalls": [
+    "culture 0/1"
+  ],
+  "rejected": [
+    {
+      "headline": "Commerce Secretary Lutnick backs Nvidia CEO amid Senate China chip probe",
+      "cat": "ai-tech",
+      "reasons": [
+        "already ran in the last 3 days"
+      ]
+    }
+  ],
+  "log": [
+    "Flash 2026-12-19 · mode: draft",
+    "Keys: free set · paid fallback set",
+    "  ✗ Indian Express (india): Status code 403",
+    "  ✗ Indian Express (politics): Status code 403",
+    "  ✗ Indian Express (entertainment): Status code 403",
+    "  ✗ ESPN (sports): Unable to parse XML.",
+    "Fetched 1728 items from 40/44 feeds.",
+    "715 items in the last 30h → 612 distinct stories.",
+    "Shortlist: 87 stories not already run in the last 3 days.",
+    "Article text for 73/87.",
+    "  Gemini gemini-4-hydrogen (free) 54.2s: in 12352, out 1304, thinking 11239",
+    "Batch sports/entertainment/culture/health: 8 written from 14 candidates",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini gemini-4-hydrogen (free) 118.4s: in 19858, out 2786, thinking 22797",
+    "Batch ai-tech/economics/science: 18 written from 26 candidates",
+    "  Gemini gemini-4-hydrogen (free) 292.0s: in 23629, out 2306, thinking 21830",
+    "Batch india/politics/global: 15 written from 33 candidates",
+    "Valid: 40 · rejected: 1",
+    "  ✗ [ai-tech] Commerce Secretary Lutnick backs Nvidia CEO amid Senate China chip probe — already ran in the last 3 days",
+    "Below category minimum: culture 0/1",
+    "Final: 25 stories, 21 with photos. 3 call(s): 55839 in, 6396 out, 55866 thinking tokens; 0 searches; paid cost $0.000"
+  ]
+}
