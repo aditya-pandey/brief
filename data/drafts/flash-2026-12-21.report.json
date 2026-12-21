@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T02:47:47.156Z",
+  "mode": "draft",
+  "count": 25,
+  "shortfalls": [
+    "india 3/4",
+    "culture 0/1"
+  ],
+  "rejected": [
+    {
+      "headline": "Severe winter storm threatens US Christmas travel for 118 million people",
+      "cat": "global",
+      "reasons": [
+        "numbers not in article: 118"
+      ]
+    },
+    {
+      "headline": "IndiGo board clears deal for over 1,000 CFM aircraft engines",
+      "cat": "economics",
+      "reasons": [
+        "numbers not in article: 2035"
+      ]
+    }
+  ],
+  "log": [
+    "Flash 2026-12-21 · mode: draft",
+    "Keys: free set · paid fallback set",
+    "  ✗ Indian Express (india): Status code 403",
+    "  ✗ Indian Express (politics): Status code 403",
+    "  ✗ Indian Express (entertainment): Status code 403",
+    "  ✗ ESPN (sports): Unable to parse XML.",
+    "Fetched 1729 items from 40/44 feeds.",
+    "579 items in the last 30h → 504 distinct stories.",
+    "Shortlist: 85 stories not already run in the last 3 days.",
+    "Article text for 70/85.",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini 503 (busy), retrying in 30s (attempt 1/6)...",
+    "  Gemini 503 (busy), retrying in 60s (attempt 2/6)...",
+    "  Gemini 503 (busy), retrying in 60s (attempt 2/6)...",
+    "  Gemini 503 (busy), retrying in 90s (attempt 3/6)...",
+    "  Gemini 503 (busy), retrying in 60s (attempt 2/6)...",
+    "  Gemini 503 (busy), retrying in 90s (attempt 3/6)...",
+    "  Gemini 503 (busy), retrying in 90s (attempt 3/6)...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 4/6)...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 4/6)...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 4/6)...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 5/6)...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 5/6)...",
+    "  Gemini 503 (busy), retrying in 120s (attempt 5/6)...",
+    "  Free key still busy; switching to the paid key.",
+    "  Free key still busy; switching to the paid key.",
+    "  Gemini gemini-4-hydrogen (paid) 34.1s: in 11588, out 653, thinking 7664, $0.080",
+    "Batch sports/entertainment/culture/health: 4 written from 12 candidates",
+    "  Free key still busy; switching to the paid key.",
+    "  Gemini gemini-4-hydrogen (paid) 82.9s: in 20041, out 1649, thinking 19476, $0.188",
+    "Batch ai-tech/economics/science: 11 written from 27 candidates",
+    "  Gemini gemini-4-hydrogen (paid) 104.8s: in 21329, out 2479, thinking 24600, $0.235",
+    "Batch india/politics/global: 16 written from 31 candidates",
+    "Valid: 29 · rejected: 2",
+    "  ✗ [global] Severe winter storm threatens US Christmas travel for 118 million people — numbers not in article: 118",
+    "  ✗ [economics] IndiGo board clears deal for over 1,000 CFM aircraft engines — numbers not in article: 2035",
+    "Filed under india instead of politics: BJP national executive praises Modi stability, targets Congress leadership",
+    "Below category minimum: india 3/4, culture 0/1",
+    "Final: 25 stories, 23 with photos. 3 call(s): 52958 in, 4781 out, 51740 thinking tokens; 0 searches; paid cost $0.503"
+  ]
+}
