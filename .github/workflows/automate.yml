@@ -7,8 +7,9 @@ name: Automated Flash
 # Mode: drafts by default. To switch on auto-publish, set the repository variable FLASH_MODE=publish
 # (GitHub → Settings → Secrets and variables → Actions → Variables). No code change needed.
 on:
-  schedule:
-    - cron: "11,41 * * * *"
+  # PAUSED 2026-12-22 to stop API usage. To resume, uncomment the next two lines.
+  # schedule:
+  #   - cron: "11,41 * * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -68,7 +69,8 @@ jobs:
         if: steps.due.outputs.run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_PAID: ${{ secrets.GEMINI_API_KEY_PAID }}
+          # Paid key disconnected 2026-12-22: it cost about $0.50 on days the free key was busy.
+          # GEMINI_API_KEY_PAID: ${{ secrets.GEMINI_API_KEY_PAID }}
           MODE: ${{ inputs.mode || vars.FLASH_MODE || 'draft' }}
           DRY: ${{ inputs.dry_run && '--dry' || '' }}
         run: |
